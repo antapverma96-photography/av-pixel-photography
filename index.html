@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AV Pixel Photography - Best Wedding & Event Photographer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #fff; color: #333; }
+        
+        /* Header */
+        .header { background: linear-gradient(135deg, #ff6b35, #ff8c5a); padding: 20px; text-align: center; }
+        .header h1 { color: white; font-size: 32px; margin-bottom: 5px; }
+        .header p { color: white; opacity: 0.9; }
+        
+        /* Menu */
+        .menu { background: #222; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 100; }
+        .menu a { color: white; margin: 15px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .menu a:hover { color: #ff6b35; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('https://images.unsplash.com/photo-1519741497674-611481863552'); background-size: cover; background-position: center; height: 450px; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+        .hero h2 { font-size: 36px; margin-bottom: 10px; }
+        .hero p { font-size: 18px; margin-bottom: 20px; }
+        
+        /* Buttons */
+        .btn { background: #ff6b35; color: white; padding: 15px 30px; text-decoration: none; border-radius: 30px; font-weight: bold; display: inline-block; transition: 0.3s; border: none; cursor: pointer; font-size: 16px; }
+        .btn:hover { background: #e55a2b; transform: scale(1.05); }
+        .btn-whatsapp { background: #25D366; }
+        .btn-whatsapp:hover { background: #20b556; }
+        
+        /* Sections */
+        .section { padding: 50px 20px; text-align: center; }
+        .section-title { font-size: 28px; margin-bottom: 10px; color: #222; }
+        .section-subtitle { color: #666; margin-bottom: 30px; }
+        
+        /* Services */
+        .services { background: #f9f9f9; }
+        .services-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .service-box { width: 280px; padding: 25px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; }
+        .service-box:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .service-box i { font-size: 40px; color: #ff6b35; margin-bottom: 15px; }
+        .service-box h3 { color: #222; margin: 10px 0; font-size: 20px; }
+        .service-box p { color: #666; font-size: 14px; margin-bottom: 15px; }
+        .service-box .price { font-size: 24px; font-weight: bold; color: #ff6b35; }
+        
+        /* Gallery */
+        .gallery-grid { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1200px; margin: 0 auto; }
+        .gallery-grid img { width: 280px; height: 220px; object-fit: cover; margin: 10px; border-radius: 10px; transition: 0.3s; }
+        .gallery-grid img:hover { transform: scale(1.05); }
+        
+        /* Contact */
+        .contact { background: #222; color: white; }
+        .contact .section-title { color: white; }
+        .contact-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; max-width: 1000px; margin: 0 auto; }
+        .contact-info { text-align: left; }
+        .contact-item { margin: 20px 0; display: flex; align-items: center; gap: 15px; }
+        .contact-item i { width: 50px; height: 50px; background: #ff6b35; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .contact-item h4 { margin-bottom: 3px; }
+        
+        /* Social Media Icons */
+        .social-links { margin-top: 30px; }
+        .social-links a { width: 50px; height: 50px; background: #333; color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin: 5px; font-size: 20px; text-decoration: none; transition: 0.3s; }
+        .social-links a:hover { background: #ff6b35; transform: scale(1.1); }
+        .social-links .facebook:hover { background: #1877F2; }
+        .social-links .instagram:hover { background: #E4405F; }
+        .social-links .youtube:hover { background: #FF0000; }
+        .social-links .whatsapp:hover { background: #25D366; }
+        .social-links .twitter:hover { background: #1DA1F2; }
+        
+        /* Form */
+        .contact-form { background: white; padding: 30px; border-radius: 15px; width: 350px; color: #333; text-align: left; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+        .contact-form textarea { height: 100px; }
+        
+        /* Features */
+        .features { background: #fff; }
+        .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .feature-item { text-align: center; width: 200px; }
+        .feature-item i { font-size: 40px; color: #ff6b35; margin-bottom: 15px; }
+        .feature-item h4 { margin-bottom: 10px; }
+        
+        /* Footer */
+        footer { background: #111; color: white; padding: 20px; text-align: center; }
+        footer p { margin: 5px 0; }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 24px; }
+            .menu a { display: block; margin: 10px 0; }
+            .contact-form { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <div class="header">
+        <h1>📷 AV Pixel Photography</h1>
+        <p>Best Wedding & Event Photographer</p>
+    </div>
+    
+    <!-- Menu -->
+    <div class="menu">
+        <a href="#home">🏠 Home</a>
+        <a href="#services">📸 Services</a>
+        <a href="#features">⭐ Features</a>
+        <a href="#gallery">🖼️ Gallery</a>
+        <a href="#contact">📞 Contact</a>
+    </div>
+    
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <div>
+            <h2>Capture Your Beautiful Moments</h2>
+            <p>Professional Photography for Weddings, Events & More</p>
+            <a href="#contact" class="btn">📞 Book Now</a>
+            <a href="https://wa.me/919876543210" class="btn btn-whatsapp">💬 WhatsApp</a>
+        </div>
+    </div>
+    
+    <!-- Features -->
+    <div class="section features" id="features">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-camera"></i>
+                <h4>Professional Camera</h4>
+                <p>Latest Equipment</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-clock"></i>
+                <h4>Quick Delivery</h4>
+                <p>Fast Turnaround</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-images"></i>
+                <h4>HD Albums</h4>
+                <p>Quality Products</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-star"></i>
+                <h4>Expert Team</h4>
+                <p>Professional Staff</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Services Section -->
+    <div class="section services" id="services">
+        <h2 class="section-title">📸 Our Services</h2>
+        <p class="section-subtitle">Best photography services for all your needs</p>
+        
+        <div class="services-grid">
+            <!-- Wedding Photography -->
+            <div class="service-box">
+                <i class="fas fa-rings-wedding"></i>
+                <h3>💒 Wedding Photography</h3>
+                <p>Full Day Coverage • Album • All Functions</p>
+                <div class="price">₹50,000</div>
+            </div>
+            
+            <!-- Pre-Wedding -->
+            <div class="service-box">
+                <i class="fas fa-heart"></i>
+                <h3>❤️ Pre-Wedding Shoot</h3>
+                <p>Location Shoot • 20+ Edited Photos •HD</p>
+                <div class="price">₹25,000</div>
+            </div>
+            
+            <!-- Baby Shoot -->
+            <div class="service-box">
+                <i class="fas fa-baby"></i>
+                <h3>👶 Baby Shoot</h3>
+                <p>Newborn Photography • Creative Themes</p>
+                <div class="price">₹8,000</div>
+            </div>
+            
+            <!-- Event Shoot -->
+            <div class="service-box">
+                <i class="fas fa-birthday-cake"></i>
+                <h3>🎉 Event Shoot</h3>
+                <p>Birthday Parties • Corporate Events</p>
+                <div class="price">₹15,000</div>
+            </div>
+            
+            <!-- Portrait -->
+            <div class="service-box">
+                <i class="fas fa-user"></i>
+                <h3>👤 Portrait Shoot</h3>
+                <p>Studio & Outdoor • Professional Look</p>
+                <div class="price">₹10,000</div>
+            </div>
+            
+            <!-- Maternity -->
+            <div class="service-box">
+                <i class="fas fa-baby-carriage"></i>
+                <h3>🤰 Maternity Shoot</h3>
+                <p>Beautiful Moments • Creative Ideas</p>
+                <div class="price">₹12,000</div>
+            </div>
+            
+            <!-- Fashion -->
+            <div class="service-box">
+                <i class="fas fa-tshirt"></i>
+                <h3>👗 Fashion Shoot</h3>
+                <p>Model Portfolio • Brand Shoot</p>
+                <div class="price">₹20,000</div>
+            </div>
+            
+            <!-- Corporate -->
+            <div class="service-box">
+                <i class="fas fa-building"></i>
+                <h3>🏢 Corporate Shoot</h3>
+                <p>Company Events • Headshots</p>
+                <div class="price">₹18,000</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Gallery -->
+    <div class="section gallery" id="gallery">
+        <h2 class="section-title">🖼️ Our Gallery</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552" alt="Wedding">
+            <img src="https://images.unsplash.com/photo-1511285560982-1351cdeb9821" alt="Nature">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04" alt="Portrait">
+            <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e" alt="Baby">
+            <img src="https://images.unsplash.com/photo-1504609773096-104ff2c73ba4" alt="Fashion">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1" alt="Travel">
+        </div>
+    </div>
+    
+    <!-- Contact Section -->
+    <div class="section contact" id="contact">
+        <h2 class="section-title">📞 Contact Us</h2>
+        <p class="section-subtitle">Get in touch for booking and inquiries</p>
+        
+        <div class="contact-container">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>📱 Phone</h4>
+                        <p>+91 8882761297</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>✉️ Email</h4>
+                        <p>antapverma96@.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>📍 Location</h4>
+                        <p>miyaganj unnao, uttar pradesh, India</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>🕐 Working Hours</h4>
+                        <p>Mon - Sat: 10:00 AM - 8:00 PM</p>
+                    </div>
+                </div>
+                
+                <!-- Social Media Links -->
+                <div class="social-links">
+                    <h3>Follow Us</h3>
+                    <a href="https://facebook.com/yourpage" class="facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/yourhandle" class="instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://youtube.com/@yourchannel" class="youtube" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919876543210" class="whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://twitter.com/yourhandle" class="twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h3>📝 Send Message</h3>
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <input type="email" placeholder="Email Address">
+                    <select>
+                        <option>Select Service</option>
+                        <option>Wedding Photography</option>
+                        <option>Pre-Wedding Shoot</option>
+                        <option>Baby Shoot</option>
+                        <option>Event Shoot</option>
+                        <option>Portrait Shoot</option>
+                    </select>
+                    <textarea placeholder="Tell us about your event..."></textarea>
+                    <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 AV Pixel Photography. All Rights Reserved.</p>
+        <p>📷 Made with ❤️ for Professional Photography</p>
+    </footer>
+
+</body>
+</html>
